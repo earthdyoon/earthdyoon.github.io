@@ -71,7 +71,7 @@ code {
   padding-block: 72px 96px;
   display: grid;
   grid-template-columns: 148px minmax(0, 1fr);
-  gap: 64px;
+  gap: 88px;
 }
 nav.toc {
   position: sticky;
@@ -79,17 +79,18 @@ nav.toc {
   align-self: start;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  letter-spacing: 0.04em;
+  gap: 2px;
+  margin-left: -10px;
+  font-size: 13px;
 }
-nav.toc a { text-decoration: none; color: var(--muted); padding: 2px 0; }
+nav.toc a { text-decoration: none; color: var(--muted); padding: 5px 10px; border-radius: 6px; }
 nav.toc a:hover { color: var(--accent); }
-nav.toc a.sub { font-family: var(--font-body); font-size: 12.5px; letter-spacing: 0; padding: 1px 0 1px 12px; border-left: 1px solid var(--line); }
-nav.toc a.sub + a:not(.sub) { margin-top: 4px; }
-nav.toc a.is-active { color: var(--fg); font-weight: 600; }
-nav.toc a.sub.is-active { color: var(--accent); border-left-color: var(--accent); }
+nav.toc a:not(.sub) { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; }
+nav.toc a.sub { padding-left: 22px; font-size: 12.5px; }
+nav.toc a.sub + a:not(.sub) { margin-top: 6px; }
+nav.toc a.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+nav.toc a:not(.sub).is-active { color: var(--fg); }
+nav.toc:has(a.sub.is-active) a:not(.sub).is-active { background: none; }
 html { scroll-padding-top: 24px; }
 
 main { display: flex; flex-direction: column; gap: 88px; min-width: 0; }
@@ -171,6 +172,7 @@ a.ref { color: var(--muted); white-space: nowrap; }
 .results { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .results li { position: relative; padding-left: 18px; }
 .results li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 8px; height: 1px; background: var(--accent); }
+.project .results { background: color-mix(in srgb, var(--accent-soft) 50%, var(--bg)); border-radius: 6px; padding: 16px 20px; color: var(--fg); }
 
 .problem { display: flex; flex-direction: column; gap: 16px; }
 .problem + .problem { margin-top: 32px; }
@@ -353,7 +355,7 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
           <ul class="results">
             <li>사용자 페이지와 관리자 설정 페이지를 108개 파일, 약 12,000줄 규모로 신규 개발 → <strong>현재 10개 이상의 고객사 도입</strong></li>
             <li>템플릿 메서드 + 전략 패턴을 적용하여 새 설정 기능을 훅과 컴포넌트 하나로 추가하는 OCP(개방-폐쇄 원칙) 구조 설계 → 이후 실제 기능 추가 3건에서 <strong>공통 코드 수정 0건</strong></li>
-            <li>그래프(ECharts) 및 테이블 기반 데이터 시각화 8종 및 반응형 UI 구현 → <strong>기존 라이브러리가 미지원하는 복합 차트 구현</strong></li>
+            <li>그래프(ECharts) 및 테이블 기반 데이터 시각화 8종 및 반응형 UI 구현 → 기존 <strong>라이브러리가 미지원하는 복합 차트 구현</strong></li>
           </ul>
         </div>
         <div>
@@ -469,7 +471,8 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
         <div>
           <p class="block-label">Overview</p>
           <div class="prose">
-            <p>평가자가 평가할 때 참고하는 연동 데이터는 설정이 세분화되어 있지 않아, 고객사 요청이 들어올 때마다 커스텀 개발로 대응해 왔습니다. 설정을 세분화해 고객사가 직접 바꿀 수 있도록 고도화했습니다. Claude Code로 구현하고 설계 판단과 코드 검수는 직접 맡는 Human-in-the-loop 방식으로 개발했습니다.</p>
+            <p>평가자가 평가할 때 참고하는 연동 데이터는 설정이 세분화되어 있지 않아, 고객사 요청이 들어올 때마다 커스텀 개발로 대응해 왔습니다. 설정을 세분화해 고객사가 직접 바꿀 수 있도록 고도화했습니다.</p>
+            <p>Claude Code로 구현하고 설계 판단과 코드 검수는 직접 맡는 Human-in-the-loop 방식으로 개발했습니다.</p>
           </div>
         </div>
         <div>
@@ -487,8 +490,8 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
             <p>사용자 화면은 관리자가 저장한 설정을 받아 어떤 데이터 탭을 보여줄지 결정합니다. AI는 설정을 받지 못했을 때 모든 탭을 보여주는 폴백으로 구현했습니다.</p>
             <details class="solution">
               <summary><h6>폴백 없이 비공개 쪽으로 닫기 (fail-closed)</h6></summary>
-              <p>참고 데이터는 관리자가 의도적으로 감추는 인사 정보이기 때문에 잠깐이라도 노출될 위험을 줄여야겠다고 판단했습니다. 그래서 설정이 없을 경우 빈 목록으로 처리하여 탭 자체를 노출하지 않도록 바꿨습니다.</p>
-              <p class="outcome"><span>오류 상황에서도 관리자가 감춘 데이터는 절대 노출되지 않는 구조</span></p>
+              <p>참고 데이터는 관리자가 의도적으로 숨길 수 있는 인사 정보이기 때문에 잠깐이라도 노출될 위험을 줄여야겠다고 판단했습니다. 그래서 설정이 없을 경우 빈 목록으로 처리하여 탭 자체를 노출하지 않도록 바꿨습니다.</p>
+              <p class="outcome"><span>오류 상황에서도 관리자가 숨긴 데이터는 절대 노출되지 않는 구조</span></p>
             </details>
           </div>
           <div class="problem">
@@ -520,14 +523,32 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
         <div>
           <p class="block-label">Overview</p>
           <div class="prose">
-            <p>평가 안내문은 고객사마다 하드코딩되어 있어, 매년 이미지를 바꿔 다시 배포해야 했습니다. 관리자가 안내문을 직접 설정하고 평가 화면에 자동으로 노출되도록 신규 개발했습니다. Claude Code로 구현하고 설계 판단과 코드 검수는 직접 맡는 Human-in-the-loop 방식으로 개발했습니다.</p>
+            <p>관리자가 공지를 직접 작성하고 평가 화면에 자동으로 노출하는 신규 기능을 개발했습니다. 그동안 5개 고객사에 매년 평가 안내문을 하드코딩하여 배포해왔는데, 이를 공지 기능 하나로 대응할 수 있도록 기획에 참여했습니다.</p>
+            <p>Claude Code를 코딩 에이전트로 활용하여 조사, 구현, 리뷰 검증을 맡기고, 직접 설계 판단과 최종 검수를 맡았습니다. 에이전트가 반복해서 틀린 판단은 스킬과 메모리 규칙으로 만들어 다음 작업에 반영할 수 있도록 했습니다.</p>
           </div>
         </div>
         <div>
           <p class="block-label">Key result</p>
           <ul class="results">
-            <li>고객사마다 하드코딩하여 매년 이미지를 바꿔 배포하던 평가 안내문 설정과 자동 노출 기능 개발 → 추가 개발 및 배포 없이 <strong>관리자 설정 페이지 기능으로 제품화</strong></li>
+            <li>고객사별 추가 요청을 사용자가 직접 설정할 수 있도록 기획 확장 → 향후 추가 개발 및 배포 없이 <strong>하나의 기능으로 제품화</strong></li>
           </ul>
+        </div>
+        <div>
+          <p class="block-label">Problem &amp; Solution</p>
+          <div class="problem">
+            <h5><span class="n">01</span>서비스와 맥락을 파악하며 구현하기</h5>
+            <p>AI는 서비스가 나아갈 방향이나 화면마다의 상세한 목적까지는 알지 못하기 때문에, 주어진 요구사항을 넘어서는 판단을 내리기 어려웠습니다. 의도된 동작을 버그로 보고 불필요한 검증을 반복하기도 했습니다.</p>
+            <details class="solution">
+              <summary><h6>추가 요청 반영을 위한 기획 확장</h6></summary>
+              <p>처음 기획은 화면에 공지를 띄우는 단순한 설정 기능이었습니다. 그러나 5개 고객사에서 화면에 각각 다른 목적으로 팝업을 띄우는 커스텀을 적용 중이라는 사실을 먼저 파악했습니다. 이 요청들을 한 번에 대체하기 위해, 공지 팝업 타이틀과 이를 띄우는 버튼명을 ‘공지’로 고정하지 않고 관리자가 목적에 맞게 직접 입력하도록 기획을 변경했습니다.</p>
+              <p class="outcome"><span>고객사별로 하드코딩하던 요청들을 하나의 기능으로 제품화</span></p>
+            </details>
+            <details class="solution">
+              <summary><h6>화면의 목적에 맞는 기능 범위 판단</h6></summary>
+              <p>설정한 공지가 특정 평가 화면에서 보이지 않는 경우가 있었습니다. AI는 이를 버그로 분류하고 심각도를 여러 번 바꾸며 검증을 진행했습니다. 그러나 특정 화면은 응답 전용 라우트와 참고용 라우트가 따로 구분되어 있었고, 공지가 보이지 않는 곳은 참고용이었습니다. 해당 라우트에서는 공지가 무의미하다고 판단하여 의도된 동작으로 확정했습니다.</p>
+              <p class="outcome"><span>불필요한 검증을 멈추고 적절한 기능 범위 확정</span></p>
+            </details>
+          </div>
         </div>
       </article>
     </section>
