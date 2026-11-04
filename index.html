@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>윤서안 포트폴리오</title>
+<title>윤서안 | Developer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b7d50' stroke-width='2'%3E%3Cstyle%3E%40media (prefers-color-scheme: dark)%7Bsvg%7Bstroke:%2374c8a5%7D%7D%3C/style%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.4' ry='10'/%3E%3Cpath d='M2 12h20M3.8 7h16.4M3.8 17h16.4'/%3E%3C/svg%3E">
 <meta name="description" content="도메인을 이해하고 흔들리지 않는 구조를 고민하는 프론트엔드 개발자 윤서안의 포트폴리오입니다.">
-<meta property="og:title" content="윤서안 포트폴리오">
+<meta property="og:title" content="윤서안 | Developer">
 <meta property="og:description" content="도메인을 이해하고 흔들리지 않는 구조를 고민하는 프론트엔드 개발자 윤서안의 포트폴리오입니다.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/static/complete/WantedSans.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/joungkyun/font-d2coding@1.3.2/d2coding.css">
 <style>
@@ -68,14 +69,14 @@ code {
   margin: 0 auto;
   padding-left: max(32px, env(safe-area-inset-left, 0px));
   padding-right: max(32px, env(safe-area-inset-right, 0px));
-  padding-block: 72px 96px;
+  padding-block: 40px 96px;
   display: grid;
   grid-template-columns: 148px minmax(0, 1fr);
   gap: 88px;
 }
 nav.toc {
   position: sticky;
-  top: calc(env(safe-area-inset-top, 0px) + 72px);
+  top: calc(env(safe-area-inset-top, 0px) + var(--topbar-h) + 40px);
   align-self: start;
   display: flex;
   flex-direction: column;
@@ -91,7 +92,7 @@ nav.toc a.sub + a:not(.sub) { margin-top: 6px; }
 nav.toc a.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 nav.toc a:not(.sub).is-active { color: var(--fg); }
 nav.toc:has(a.sub.is-active) a:not(.sub).is-active { background: none; }
-html { scroll-padding-top: 24px; }
+html { scroll-padding-top: calc(var(--topbar-h) + 24px); }
 
 main { display: flex; flex-direction: column; gap: 88px; min-width: 0; }
 
@@ -172,7 +173,7 @@ a.ref { color: var(--muted); white-space: nowrap; }
 .results { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .results li { position: relative; padding-left: 18px; }
 .results li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 8px; height: 1px; background: var(--accent); }
-.project .results { background: color-mix(in srgb, var(--accent-soft) 50%, var(--bg)); border-radius: 6px; padding: 16px 20px; color: var(--fg); }
+.project .results { background: color-mix(in srgb, color-mix(in srgb, var(--accent-soft) 60%, var(--line)) 35%, var(--bg)); border-radius: 10px; padding: 16px 20px; color: var(--fg); }
 
 .problem { display: flex; flex-direction: column; gap: 16px; }
 .problem + .problem { margin-top: 32px; }
@@ -190,8 +191,8 @@ a.ref { color: var(--muted); white-space: nowrap; }
 details.solution { display: block; }
 details.solution > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: inherit; letter-spacing: 0; color: var(--fg); }
 details.solution > summary::before, details.solution[open] > summary::before { content: none; }
-details.solution > summary::after { content: "+"; font-family: var(--font-mono); font-size: 18px; line-height: 1; color: var(--muted); flex: none; }
-details.solution[open] > summary::after { content: "−"; }
+details.solution > summary::after { content: "+"; display: inline-block; font-family: var(--font-mono); font-size: 18px; line-height: 1; color: var(--muted); flex: none; transition: transform .3s ease; }
+details.solution[open] > summary::after { transform: rotate(45deg); }
 details.solution > summary:hover, details.solution > summary:hover::after { color: var(--accent); }
 details.solution > summary ~ * { margin-top: 10px; }
 .solution p { margin: 0; font-size: 15px; }
@@ -210,7 +211,8 @@ details.solution > summary ~ * { margin-top: 10px; }
   padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0;
 }
 .side h3 { margin: 0; font-size: 21px; font-weight: 700; }
-.side .one { margin: -8px 0 0; color: var(--muted); font-size: 15px; }
+.side-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 2px; }
+.side .one { margin: 0; color: color-mix(in srgb, var(--fg) 75%, var(--muted)); font-size: 15px; }
 .meta { margin: 0; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; font-size: 14px; }
 .meta dt { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); padding-top: 2px; letter-spacing: 0.04em; }
 .meta dd { margin: 0; font-variant-numeric: tabular-nums; }
@@ -227,14 +229,17 @@ summary:hover span { text-decoration-color: currentColor; }
 summary:hover { color: var(--accent); }
 .side-detail { margin-top: 20px; display: flex; flex-direction: column; gap: 28px; font-size: 15px; }
 .side-detail figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.side-detail img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--line); }
+.side-detail img { width: 100%; height: auto; display: block; border-radius: 8px; outline: 1px solid var(--line); outline-offset: -1px; }
 .side-detail figcaption { font-size: 13px; color: var(--muted); }
 .side-detail h4 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
 .side-detail p { margin: 0 0 10px; }
 .side-detail p:last-child { margin-bottom: 0; }
 .side-detail ul, .side-detail ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 .side-detail li ul { margin-top: 6px; gap: 4px; color: var(--muted); }
-.gh { font-family: var(--font-mono); font-size: 12.5px; }
+.gh { font-family: var(--font-mono); font-size: 12.5px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.gh:hover { text-decoration-color: currentColor; }
+.gh .arr { font-family: var(--font-body); font-size: 1.1em; margin-left: 2px; }
+.meta .note { color: var(--muted); font-size: 12.5px; }
 
 .cert { display: flex; gap: 16px; align-items: baseline; }
 .cert span { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
@@ -272,9 +277,53 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
 @media (prefers-reduced-motion: no-preference) {
   a, .copy { transition: color .15s, border-color .15s; }
 }
+
+/* 애니메이션: html.motion은 모션 줄이기 설정이 꺼져 있을 때만 붙는다 */
+.toc-indicator { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: -1; border-radius: 6px; background: color-mix(in srgb, color-mix(in srgb, var(--accent-soft) 60%, var(--line)) 55%, var(--bg)); opacity: 0; }
+html.motion .toc-indicator { transition: top .35s cubic-bezier(.2,.7,.2,1), height .35s cubic-bezier(.2,.7,.2,1), opacity .2s; }
+nav.toc.has-indicator a.is-active { background: none; }
+
+html.motion { interpolate-size: allow-keywords; }
+html.motion details.solution::details-content, html.motion .side details::details-content { block-size: 0; overflow: hidden; transition: block-size .35s ease, content-visibility .35s allow-discrete; }
+html.motion details.solution[open]::details-content, html.motion .side details[open]::details-content { block-size: auto; }
+html.motion details.solution[open] > summary ~ *, html.motion .side details[open] > summary ~ * { animation: fade-in .4s ease both; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(-4px); } }
+
+
+
+.block-label.kr { width: fit-content; background: linear-gradient(color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--accent) 18%, transparent)) no-repeat 0 85% / 100% 40%; }
+html.motion .block-label.kr { background-size: 0% 40%; transition: background-size .8s cubic-bezier(.2,.7,.2,1) .2s; }
+html.motion .block-label.kr.is-in { background-size: 100% 40%; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .block-label.kr { color: color-mix(in srgb, var(--fg) 85%, var(--muted)); }
+}
+:root[data-theme="dark"] .block-label.kr { color: color-mix(in srgb, var(--fg) 85%, var(--muted)); }
+
+:root { --topbar-h: 60px; }
+.topbar { position: sticky; top: 0; z-index: 30; height: var(--topbar-h); background: transparent; border-bottom: 1px solid transparent; transition: background-color .3s ease, border-color .3s ease, backdrop-filter .3s ease; }
+.topbar.is-compact { background: color-mix(in srgb, var(--bg) 60%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom-color: var(--line); }
+.topbar-in { height: 100%; padding: 0 max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+.brand { grid-column: 2; font-family: "Outfit", var(--font-body); display: inline-flex; align-items: center; height: 32px; color: var(--fg); text-decoration: none; font-size: 23px; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; }
+.brand .ch { display: inline-block; overflow: hidden; max-width: 1em; transition: max-width .45s cubic-bezier(.2,.7,.2,1), opacity .3s ease; transition-delay: calc(var(--d, 0) * 35ms); }
+.brand .globe { flex: none; width: 0.9em; height: 0.9em; margin: 0 0.04em 0 -0.03em; fill: none; stroke: var(--accent); stroke-width: 1.6; transition: width .45s cubic-bezier(.2,.7,.2,1), height .45s cubic-bezier(.2,.7,.2,1); }
+.brand .ch.sp { width: 0.45em; }
+.topbar.is-compact .brand .ch { max-width: 0; opacity: 0; }
+.topbar.is-compact .brand .globe { width: 1.2em; height: 1.2em; }
+.brand:hover .globe { stroke: var(--fg); }
+@media (prefers-reduced-motion: reduce) { .brand .ch, .brand .globe, .topbar { transition: none; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .side-detail img { outline-color: color-mix(in srgb, var(--muted) 20%, var(--line)); }
+}
+:root[data-theme="dark"] .side-detail img { outline-color: color-mix(in srgb, var(--muted) 20%, var(--line)); }
 </style>
 </head>
 <body>
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#" aria-label="SEOAN YOON 맨 위로"><span class="ch">S</span><span class="ch">E</span><span class="ch">O</span><span class="ch">A</span><span class="ch">N</span><span class="ch sp">&nbsp;</span><span class="ch">Y</span><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></svg><span class="ch">O</span><span class="ch">N</span></a>
+
+  </div>
+</header>
 <div class="shell">
   <nav class="toc" aria-label="목차">
     <a href="#about">About</a>
@@ -351,7 +400,7 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
           </div>
         </div>
         <div>
-          <p class="block-label">Key result</p>
+          <p class="block-label kr">Key result</p>
           <ul class="results">
             <li>사용자 페이지와 관리자 설정 페이지를 108개 파일, 약 12,000줄 규모로 신규 개발 → <strong>현재 10개 이상의 고객사 도입</strong></li>
             <li>템플릿 메서드 + 전략 패턴을 적용하여 새 설정 기능을 훅과 컴포넌트 하나로 추가하는 OCP(개방-폐쇄 원칙) 구조 설계 → 이후 실제 기능 추가 3건에서 <strong>공통 코드 수정 0건</strong></li>
@@ -414,7 +463,7 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
           </div>
         </div>
         <div>
-          <p class="block-label">Key result</p>
+          <p class="block-label kr">Key result</p>
           <ul class="results">
             <li>대규모 클래스형 JSX 레거시를 함수형 TypeScript로 재작성 → 약 60개 이상의 고객사가 사용하는 페이지의 <strong>권한 오류 및 데이터 노출 이슈 0건</strong> 달성</li>
             <li>흩어진 고객사별 기능 분기를 단일 커스텀 훅의 선언적 Feature Flag로 통합 → <strong>하나의 코드 파일로 전체 고객사별 커스텀 기능 현황 파악</strong> 가능</li>
@@ -476,7 +525,7 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
           </div>
         </div>
         <div>
-          <p class="block-label">Key result</p>
+          <p class="block-label kr">Key result</p>
           <ul class="results">
             <li>평가 시 참고할 수 있는 연동 데이터를 더 상세하게 설정할 수 있도록 세분화 → 매 요청마다 <strong>커스텀 개발하던 설정을 고객사가 직접 변경</strong> 가능</li>
             <li>AI가 구현한 폴백을 도메인 기준으로 검토하여 재설계 → 오류 상황에서도 <strong>인사 데이터 노출 사고 차단</strong></li>
@@ -528,7 +577,7 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
           </div>
         </div>
         <div>
-          <p class="block-label">Key result</p>
+          <p class="block-label kr">Key result</p>
           <ul class="results">
             <li>고객사별 추가 요청을 사용자가 직접 설정할 수 있도록 기획 확장 → 향후 추가 개발 및 배포 없이 <strong>하나의 기능으로 제품화</strong></li>
           </ul>
@@ -557,24 +606,24 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
       <h2>Side project</h2>
       <div class="sides">
         <article id="side-mufin" class="side">
-          <h3>머핀 (muFin)</h3>
-          <p class="one">아동 전용 모의 주식 및 핀테크 서비스</p>
+          <div class="side-head"><h3>머핀 (muFin)</h3><p class="one">아동 전용 모의 주식 및 핀테크 서비스</p></div>
           <dl class="meta">
             <dt>기간</dt><dd>2024.02 – 2024.04</dd>
             <dt>인원</dt><dd>6인 1팀</dd>
             <dt>역할</dt><dd>프론트엔드 개발 및 UI 디자인</dd>
+            <dt>깃허브</dt><dd><a class="gh" href="https://github.com/mufin-life/mufin?tab=readme-ov-file#-서비스-화면-소개" target="_blank" rel="noopener">github.com/mufin-life/mufin<span class="arr">↗</span></a> <span class="note">(스크린샷)</span></dd>
           </dl>
           <ul class="chips">
             <li>Next.js</li><li>NextAuth.js</li><li>TypeScript</li><li>TailwindCSS</li><li>Storybook</li><li>Zustand</li>
           </ul>
           <div>
-            <p class="block-label">핵심 성과</p>
+            <p class="block-label kr">Key result</p>
             <ul class="results">
-              <li>SSAFY 특화 프로젝트 <strong>우수상</strong>, 10기 우수 프로젝트 선정 및 <strong>정부 관계자 대상 외부 발표</strong></li>
-              <li>Storybook 도입으로 <strong>디자인 시스템 정의</strong>, 서버 이미지 배열 기반 <strong>보안 키패드 구현</strong></li>
+              <li>SSAFY 특화 프로젝트 <strong>우수상 수상</strong>, 10기 우수 프로젝트 선정 및 정부 관계자 대상 외부 발표</li>
+              <li>NextAuth.js를 사용한 로그인 구현 및 실제 숫자를 노출하지 않는 <strong>보안 키패드 기획</strong></li>
+              <li>Storybook 도입으로 <strong>공통 컴포넌트 정의 및 문서화</strong></li>
             </ul>
           </div>
-          <a class="gh" href="https://github.com/mufin-life/mufin?tab=readme-ov-file#-서비스-화면-소개" target="_blank" rel="noopener">github.com/mufin-life/mufin ↗</a>
           <details>
             <summary><span>더 보기</span></summary>
             <div class="side-detail">
@@ -590,66 +639,30 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
               <div>
                 <h4>서비스 기능</h4>
                 <ul>
-                  <li>부모님이 계좌를 개설한 후, 아이의 회원가입과 <strong>계좌 개설</strong>을 할 수 있다.</li>
-                  <li>개설된 계좌에서 서비스의 다른 유효한 계좌로 <strong>송금</strong>할 수 있다.</li>
-                  <li>부모님과 아이 계정은 서로 <strong>연동</strong>되어 아이들의 <strong>소비 내역을 파악</strong>할 수 있다.</li>
-                  <li>아이들은 <strong>용돈기입장 기능</strong>을 통해, 소비와 수입을 정리할 수 있다.</li>
-                  <li><strong>OCR 기능</strong>을 통해 <strong>영수증을 스캔</strong>하면 소비 내역의 <strong>자세한 내역을 자동으로 등록</strong>할 수 있다.</li>
-                  <li><strong>부모님</strong>이 <strong>적금 상품</strong>을 <strong>직접 등록</strong>할 수 있다.</li>
-                  <li>아이들은 부모님이 만든 적금 상품 중 <strong>원하는 상품을 선택</strong>해서 가입할 수 있다.</li>
-                  <li>아이들이 돈이 필요할 때는, <strong>부모님께 대출 신청</strong>을 할 수 있다.</li>
-                  <li>대출 신청서에는 <strong>대출의 목적, 금액, 기간, 불입일</strong>의 정보와 <strong>챗봇과의 대화</strong>를 통해, <strong>대출이 정말 필요한지 스스로 판단</strong>할 기회를 제공한다.</li>
-                  <li>대출을 신청하게 되면, 부모님은 <strong>대출 신청서를 심사</strong>할 수 있다.</li>
-                  <li>대출 심사 결과로 <strong>승인</strong> 또는 <strong>거절</strong>을 선택할 수 있다.</li>
-                  <li><strong>날씨와 주가를 연동</strong>시켜 <strong>모의 주식 서비스</strong>를 제공한다.</li>
-                  <li>아이들은 주식 차트와 날씨 정보를 기반으로 <strong>주식을 매도</strong>하고, <strong>매수</strong>할 수 있다.</li>
-                  <li>주식에 투자하지 않는 돈은 <strong>파킹통장에 저축</strong>되어, <strong>안정적</strong>으로 <strong>투자</strong>할 수 있다.</li>
-                  <li>투자 수익률로 전체 유저 중 <strong>내 순위</strong>와 <strong>전체 랭킹</strong>을 제공한다.</li>
+                  <li><strong>계좌/송금</strong>: 부모가 먼저 가입한 뒤 자녀 계정과 계좌를 개설하고, 서비스 내 다른 계좌로 송금할 수 있습니다.</li>
+                  <li><strong>용돈기입장</strong>: 소비와 수입을 기록하고, 영수증을 OCR로 스캔하면 상세 내역이 자동으로 등록됩니다.</li>
+                  <li><strong>적금/대출</strong>: 부모가 등록한 적금 상품에 가입하고, 필요할 때는 부모에게 대출을 신청해 심사를 받습니다. 신청 과정에서 챗봇과 대화하며 대출이 정말 필요한지 스스로 판단하도록 합니다.</li>
+                  <li><strong>모의 주식</strong>: 날씨와 연동된 주가로 주식을 사고팔고, 투자 수익률에 따라 순위와 전체 랭킹을 확인할 수 있습니다.</li>
                 </ul>
               </div>
               <div>
-                <h4>개발 기능 및 페이지</h4>
+                <h4>개발 기능 및 역할</h4>
                 <ul>
-                  <li>디자인 시스템 정의 및 UI 컴포넌트화</li>
-                  <li>부모 / 아이 메인 페이지</li>
-                  <li>회원 인증 및 관리 기능
-                    <ul>
-                      <li>부모 / 아이 회원가입 페이지</li>
-                      <li>자체 로그인 페이지</li>
-                      <li>마이 페이지</li>
-                      <li>아이 정보 조회 페이지</li>
-                    </ul>
-                  </li>
-                  <li>전체 기능 리스트 페이지</li>
-                  <li>계좌 개설 기능</li>
-                  <li>송금 기능
-                    <ul><li>보안 키패드 구현</li></ul>
-                  </li>
-                  <li>부모의 대출 요청 승인 / 거절 기능
-                    <ul><li>대출 심사 페이지</li></ul>
-                  </li>
-                  <li>주식 매도 / 매수 기능
-                    <ul>
-                      <li>매수, 보유 주식 페이지</li>
-                      <li>매도, 주식 종목 리스트 페이지</li>
-                    </ul>
-                  </li>
+                  <li><strong>디자인 시스템</strong>: 공통 UI 컴포넌트를 정의하고, Storybook으로 문서화</li>
+                  <li><strong>회원 인증</strong>: 부모/자녀 계정 회원가입과 로그인</li>
+                  <li><strong>메인 페이지</strong>: 부모/자녀 메인 페이지, 마이 페이지, 자녀 정보 조회 페이지 개발</li>
+                  <li><strong>계좌/송금</strong>: 계좌 개설과 송금 기능을 구현하고, 송금 화면에 보안 키패드 적용</li>
+                  <li><strong>대출/주식</strong>: 부모의 대출 승인/거절 심사 페이지와 주식 매수/매도, 보유 주식, 종목 리스트 페이지 개발</li>
                 </ul>
               </div>
               <div>
                 <h4>성과 및 배운 점</h4>
                 <ol>
-                  <li>SSAFY 특화 프로젝트 <strong>우수상</strong> 수상, 10기 우수 프로젝트 선정 및 <strong>정부 관계자 대상 외부 발표</strong></li>
-                  <li>공통 컴포넌트를 정의하여 코드의 재사용성과 유지보수성 향상. 이때 Storybook 도입을 제안하고 사용함으로써 간편하고 정확하게 <strong>디자인 시스템 정의</strong> 및 문서화</li>
-                  <li>실제 숫자 데이터 대신 서버에서 받은 이미지 배열로 <strong>보안 키패드 구현</strong>, 호출 시 순서 무작위로 재배치하여 보안 강화</li>
-                  <li><strong>NextAuth.js를 사용한 자체 로그인, OAuth</strong>를 구현하고 JWT 방식과 Session 관리에 대해 학습</li>
-                  <li>회원가입의 중복 확인 기능을 구현하면서 서버로부터 받은 Cookie 정보 관리 학습</li>
-                  <li>회원가입 기능을 여러 페이지로 나누었기 때문에 ‘입력 도중 뒤로가기’나 ‘정보 중복 확인 후 회원가입 포기’ 또는 ‘확인 모달에서 되돌아가는 화면’ 등 사용자의 여러 액션에 대해 고민하고 로직 최적화</li>
-                  <li>사용자의 성격이 두 가지(부모 / 아이)였기 때문에 효율적이고 재사용성 높은 코드 작성 고민</li>
-                  <li>Zustand를 통한 상태 관리로 회원가입 시 페이지 이동과 메인 페이지를 처음 방문할 때 사용자의 정보 저장 기능 구현</li>
-                  <li>Lottie를 활용한 애니메이션 처리 및 Server Component에서 사용할 경우에 대한 에러 해결</li>
-                  <li>API Mocking을 위한 MSW 학습 및 적용</li>
-                  <li>next-pwa 라이브러리를 사용하여 서비스를 PWA로 변환</li>
+                  <li>숫자 대신 <strong>서버에서 받은 이미지 배열을 사용하는 보안 키패드</strong>를 기획하고, 호출 시 순서를 무작위로 재배치하여 보안 강화</li>
+                  <li>NextAuth.js로 <strong>로그인과 OAuth를 구현</strong>하며 JWT 기반 인증 흐름 학습</li>
+                  <li>여러 페이지로 나뉜 회원가입에서 <strong>뒤로가기, 중도 이탈 등의 사용자 액션을 고려</strong>하고, Zustand를 사용하여 단계 간 입력 정보 유지</li>
+                  <li><strong>Storybook 도입</strong>을 제안하고 공통 컴포넌트를 문서화하여 코드 재사용성과 유지보수성 향상</li>
+                  <li>Lottie 애니메이션 적용 및 MSW를 활용한 API Mocking</li>
                 </ol>
               </div>
             </div>
@@ -657,24 +670,23 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
         </article>
 
         <article id="side-wak" class="side">
-          <h3>왁 게임 (WAK)</h3>
-          <p class="one">실시간 대규모 선착순 웹 게임</p>
+          <div class="side-head"><h3>왁 게임 (WAK)</h3><p class="one">실시간 대규모 선착순 웹 게임</p></div>
           <dl class="meta">
             <dt>기간</dt><dd>2024.04 – 2024.05</dd>
             <dt>인원</dt><dd>6인 1팀</dd>
-            <dt>역할</dt><dd>프론트엔드 개발 및 UI 디자인</dd>
+            <dt>역할</dt><dd>단독 프론트엔드 개발 및 UI 디자인</dd>
+            <dt>깃허브</dt><dd><a class="gh" href="https://github.com/annyoon/wak-game-frontend?tab=readme-ov-file#-스크린샷" target="_blank" rel="noopener">github.com/annyoon/wak-game-frontend<span class="arr">↗</span></a> <span class="note">(스크린샷)</span></dd>
           </dl>
           <ul class="chips">
             <li>React</li><li>TypeScript</li><li>styled-components</li><li>Zustand</li><li>WebSocket</li>
           </ul>
           <div>
-            <p class="block-label">핵심 성과</p>
+            <p class="block-label kr">Key result</p>
             <ul class="results">
-              <li>프론트엔드 단독 담당으로 <strong>백엔드 5명과 협업</strong></li>
-              <li>가변 길이 도트 그래픽 UI 컴포넌트 구현 및 WebSocket 기반 <strong>실시간 채팅과 게임 이벤트 처리</strong></li>
+              <li>9-Slice Scaling 구조로 크기에 맞게 늘어나는 <strong>도트 그래픽 UI 컴포넌트</strong> 설계</li>
+              <li>WebSocket 기반 <strong>실시간 채팅과 게임 이벤트 처리</strong></li>
             </ul>
           </div>
-          <a class="gh" href="https://github.com/annyoon/wak-game-frontend?tab=readme-ov-file#-스크린샷" target="_blank" rel="noopener">github.com/annyoon/wak-game-frontend ↗</a>
           <details>
             <summary><span>더 보기</span></summary>
             <div class="side-detail">
@@ -689,30 +701,19 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
               <div>
                 <h4>서비스 기능</h4>
                 <ul>
-                  <li>별도의 <strong>회원가입 없이 닉네임을 입력</strong>하여 로그인할 수 있다.</li>
-                  <li>닉네임마다 랜덤으로 고유한 색깔을 부여받고 이는 화면에 계속 표시된다.</li>
-                  <li>로비, 대기실, 게임 화면에서 <strong>채팅</strong>을 할 수 있다.</li>
-                  <li>로비 화면에서 생성된 방들을 확인하고 입장할 수 있다.</li>
-                  <li>호스트는 방 제목, 인원, 비밀 방 여부를 입력하고 방을 생성할 수 있다.</li>
-                  <li>방에 입장하면 대기실 화면으로 이동하며 <strong>참가한 플레이어 목록을 확인</strong>할 수 있다.</li>
-                  <li>호스트는 대기실에서 <strong>닉네임 가리기 모드</strong> 여부, 1라운드의 <strong>도발 멘트</strong>를 입력할 수 있다.</li>
-                  <li>도발 멘트는 게임이 진행되는 동안 상단에 보여지며, 1라운드를 제외하고 각 라운드의 우승자가 입력할 수 있다.</li>
-                  <li>대기실에서 게임 방법을 확인할 수 있고 호스트가 게임 시작 버튼을 누르면 5초의 카운트다운 후 게임이 시작된다.</li>
-                  <li>게임이 진행되면 <strong>킬로그</strong>에서 누가 누구를 공격했는지 실시간으로 확인할 수 있다.</li>
-                  <li><strong>실시간 랭킹</strong>을 제공하여 누가 순위권에 오르는지 바로 확인할 수 있다.</li>
-                  <li>하나의 라운드가 종료되면 게임 시간, 생존 시간, 라운드 랭킹, 제거한 플레이어 수, 나를 제거한 플레이어의 닉네임 등의 <strong>결과를 확인</strong>할 수 있다.</li>
-                  <li>결과 확인 화면에서 30초의 <strong>카운트다운 후 다음 라운드가 자동으로 시작</strong>된다.</li>
-                  <li>게임이 종료되면 <strong>최종 결과를 확인</strong>할 수 있다.</li>
+                  <li><strong>입장/채팅</strong>: 회원가입 없이 닉네임만 입력해 입장하며, 닉네임마다 고유한 색이 부여됩니다. 로비, 대기실, 게임 화면 어디서든 채팅할 수 있습니다.</li>
+                  <li><strong>방/대기실</strong>: 로비에서 방을 만들거나 입장하고, 대기실에서 참가자 목록과 게임 방법을 확인합니다. 호스트는 닉네임 가리기 모드와 1라운드 도발 멘트를 설정할 수 있습니다.</li>
+                  <li><strong>실시간 게임</strong>: 화면에 흩어진 상대방의 점을 누가 더 빠르게 클릭해 제거하는지로 승부가 갈리는 생존 게임입니다. 킬로그로 누가 누구를 공격했는지, 실시간 랭킹으로 누가 순위권에 있는지 바로 확인할 수 있습니다. 각 라운드 우승자는 다음 라운드의 도발 멘트를 입력합니다.</li>
+                  <li><strong>라운드 결과</strong>: 라운드가 끝나면 생존 시간, 순위, 제거한 플레이어 수 등을 확인하고, 30초 후 다음 라운드가 자동으로 시작됩니다. 게임이 끝나면 최종 결과를 보여줍니다.</li>
                 </ul>
               </div>
               <div>
                 <h4>성과 및 배운 점</h4>
                 <ol>
-                  <li>도트 그래픽 스타일 UI의 재사용성을 높이기 위해 <strong>코너 영역만 이미지로 분리하고 내부 영역은 CSS로 렌더링</strong>하는 9-Slice Scaling 구조 설계</li>
-                  <li>WebSocket 기반 <strong>실시간 채팅과 게임 이벤트 처리</strong>. 이때 전체 채팅 외에도 방 채팅 및 게임 라운드가 넘어갈 때의 채팅 기록 유지 등 다양한 상황 고려</li>
-                  <li><strong>styled-components을 사용</strong>한 스타일링으로 CSS-in-JS 방식 경험</li>
-                  <li>간단한 애니메이션 구현을 위해 <strong>framer motion을 학습하고 적용</strong></li>
-                  <li>프론트엔드 단독 담당으로 <strong>백엔드 5명과 협업</strong>하며 커뮤니케이션, 일정 관리, 통신 문제 발생 시 대처 능력 등의 소프트 스킬 향상</li>
+                  <li>도트 그래픽 UI를 여러 크기에서 재사용하기 위해 <strong>코너만 이미지로 분리하고 내부는 CSS로 렌더링</strong>하는 9-Slice Scaling 구조 설계</li>
+                  <li>WebSocket 기반 실시간 채팅에서 <strong>로비/방 채팅을 구분하고, 라운드가 넘어가도 채팅 기록이 유지</strong>되도록 처리</li>
+                  <li>styled-components를 사용한 CSS-in-JS 스타일링 및 framer motion을 활용한 애니메이션 구현</li>
+                  <li>프론트엔드 단독 담당으로 <strong>백엔드 5명과 협업</strong>하며 일정을 조율하고 소프트 스킬 향상</li>
                 </ol>
               </div>
             </div>
@@ -729,6 +730,7 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
     <footer>© 윤서안</footer>
   </main>
 </div>
+
 
 <button class="theme-chip" id="theme-chip" type="button"><span class="dot" aria-hidden="true"></span><span id="theme-label">Dark</span></button>
 
@@ -792,6 +794,18 @@ footer { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); 
     }));
     if (pinned) sub = pinned.sub ? pinned : null;
     items.forEach(function (item) { item.link.classList.toggle('is-active', item === section || item === sub); });
+    moveIndicator(sub || section);
+  }
+  var nav = document.querySelector('nav.toc');
+  var indicator = document.createElement('span');
+  indicator.className = 'toc-indicator';
+  nav.appendChild(indicator);
+  nav.classList.add('has-indicator');
+  function moveIndicator(item) {
+    if (!item) { indicator.style.opacity = 0; return; }
+    indicator.style.top = item.link.offsetTop + 'px';
+    indicator.style.height = item.link.offsetHeight + 'px';
+    indicator.style.opacity = 1;
   }
   var ticking = false;
   window.addEventListener('scroll', function () {
@@ -817,6 +831,37 @@ document.querySelectorAll('.copy').forEach(function (btn) {
     } catch (e) { fallback(); }
   });
 });
+
+(function () {
+  if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('motion');
+
+
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.block-label.kr').forEach(function (el) { io.observe(el); });
+})();
+
+(function () {
+  var bar = document.getElementById('topbar');
+  var chars = Array.prototype.slice.call(bar.querySelectorAll('.brand .ch'));
+  // 지구에 가까운 글자부터 접히도록 지연 순번을 준다 (앞 7글자는 지구 왼쪽, 뒤 2글자는 오른쪽)
+  chars.forEach(function (el, i) { el.style.setProperty('--d', i < 7 ? 6 - i : i - 7); });
+  bar.querySelector('.brand').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var compact = null;
+  function update() {
+    var next = window.scrollY > 40;
+    if (next !== compact) { compact = next; bar.classList.toggle('is-compact', next); }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
 </script>
 </body>
 </html>
