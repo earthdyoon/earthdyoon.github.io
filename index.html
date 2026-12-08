@@ -113,6 +113,8 @@ main { display: flex; flex-direction: column; gap: 88px; min-width: 0; }
   padding: 12px 0; border-bottom: 1px solid var(--line); min-width: 0;
 }
 .contacts li:nth-child(odd) { padding-right: 16px; }
+.contacts li:first-child { grid-column: 1 / -1; padding-right: 0; }
+.contacts li:first-child .copy { margin-left: 0; }
 .contacts .k { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); width: 52px; flex: none; letter-spacing: 0.06em; text-transform: uppercase; }
 .contacts .v { min-width: 0; font-size: 15px; }
 .copy {
@@ -141,12 +143,14 @@ section > h2::after { content: ""; flex: 1; height: 1px; background: var(--line)
 .history dt { font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
 .history dd { margin: 0; }
 .history dd small { color: var(--muted); font-size: 14px; }
+.history .sep { opacity: 0.55; }
 
 /* Work */
 .company { display: flex; flex-direction: column; gap: 6px; margin-bottom: 40px; }
 .company .logo { width: 56px; height: 56px; display: block; margin-bottom: 8px; border-radius: 8px; border: 1px solid var(--line); }
 .company h3 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
 .company .sub { color: var(--muted); font-size: 15px; }
+.company .sub .sep { opacity: 0.55; }
 .company p { margin: 8px 0 0; }
 
 .project { border-top: 1px solid var(--line); padding-top: 36px; margin-top: 48px; display: flex; flex-direction: column; gap: 28px; }
@@ -343,9 +347,8 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
     <header class="hero">
       <span class="hero-role">FRONTEND DEVELOPER</span>
       <h1>윤서안</h1>
-      <p class="hero-lead">도메인을 이해하고 <strong>흔들리지 않는 구조</strong>를 고민하는 프론트엔드 개발자 <strong>윤서안</strong>입니다!</p>
+      <p class="hero-lead">도메인을 이해하고 <strong>흔들리지 않는 구조</strong>를 고민하는 프론트엔드 개발자 <strong>윤서안</strong>입니다.</p>
       <ul class="contacts">
-        <li><span class="k">Phone</span><span class="v" id="phone">010-2488-1667</span><button class="copy" type="button" data-copy="phone">복사</button></li>
         <li><span class="k">E-mail</span><span class="v" id="email">earthdyoon@gmail.com</span><button class="copy" type="button" data-copy="email">복사</button></li>
         <li><span class="k">GitHub</span><a class="v" href="https://github.com/annyoon" target="_blank" rel="noopener">github.com/annyoon</a></li>
         <li><span class="k">Blog</span><a class="v" href="https://cuptory.tistory.com/" target="_blank" rel="noopener">cuptory.tistory.com</a></li>
@@ -355,7 +358,7 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
       <h2>About me</h2>
       <div class="prose">
         <p>AI 도구가 보편화된 환경에서도, 사람이 알고 있는 도메인 지식과 서비스의 방향을 고려하여 확장성 높은 구조를 설계합니다.</p>
-        <p>또한 프론트엔드 코드는 결국 사용자가 마주하는 결과물로 증명됩니다. 1px의 오차나 미세한 UI 흔들림조차 서비스 신뢰도에 큰 영향을 미치기 때문에 마지막까지 디테일을 검증하는 것이 중요하다고 생각합니다.</p>
+        <p>또한 프론트엔드 코드는 결국 사용자가 마주하는 결과물로 증명됩니다. 1px의 오차나 미세한 UI 변화조차 서비스 신뢰도에 큰 영향을 미치기 때문에 마지막까지 디테일을 검증하는 것이 중요하다고 생각합니다.</p>
         <p>이러한 철학을 바탕으로 개발 과정과 최종 결과물 모두에서 높은 완성도를 증명하는 프론트엔드 개발자가 되겠습니다.</p>
       </div>
     </section>
@@ -364,11 +367,11 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
       <h2>History</h2>
       <dl class="history">
         <dt>2024.10 – 현재</dt>
-        <dd>(주)휴먼컨설팅그룹 <small>talenx R&amp;D 팀 · Developer</small></dd>
+        <dd>(주)휴먼컨설팅그룹 <small>talenx R&amp;D 팀 <span class="sep">|</span> Developer</small></dd>
         <dt>2023.07 – 2024.06</dt>
         <dd>삼성 청년 SW 아카데미(SSAFY) <small>10기 수료</small></dd>
         <dt>2018.03 – 2023.02</dt>
-        <dd>광운대학교 <small>데이터사이언스 전공 · 소프트웨어 부전공</small></dd>
+        <dd>광운대학교 <small>데이터사이언스 전공 <span class="sep">|</span> 소프트웨어 부전공</small></dd>
         <dt>2012.08 – 2014.02</dt>
         <dd>해외 경험 <small>미국 거주 - 중학교 졸업 및 고등학교 재학</small></dd>
       </dl>
@@ -379,7 +382,7 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
       <div class="company">
         <img class="logo" src="data:image/png;base64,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" alt="talenx 로고" width="48" height="48">
         <h3>(주)휴먼컨설팅그룹</h3>
-        <span class="sub">2024.10 – 현재 · talenx R&amp;D 팀 · Developer</span>
+        <span class="sub">2024.10 – 현재 <span class="sep">|</span> talenx R&amp;D 팀 <span class="sep">|</span> Developer</span>
         <p>인사관리 SaaS 플랫폼 탈렌엑스(talenx)의 성과·평가 스쿼드에 소속되어 <strong>React, TypeScript, Redux</strong> 기반 프론트엔드 개발을 담당하고 있습니다.</p>
       </div>
 
@@ -396,15 +399,15 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
           <p class="block-label">Overview</p>
           <div class="prose">
             <p>인사 발령 및 인재 관리를 위해 특정 인원의 역량을 데이터 기반으로 파악하는 것이 필요했습니다. 이러한 니즈에 따라 새로운 ‘탈렌트 세션’ 기능을 오픈하게 되었습니다. <a class="ref" href="https://e-hcg.com/knowledge-hub/talent-review-guide" target="_blank" rel="noopener">(관련 아티클 ↗)</a></p>
-            <p>‘탈렌트 세션’은 과거 평가 이력, 성과 목표, 동료 피드백 등의 인사 데이터를 통합하여 한눈에 보여주는 대시보드형 리포트 페이지로, 해당 신규 기능의 프론트엔드 설계 및 개발을 단독으로 담당했습니다.</p>
+            <p>‘탈렌트 세션’은 과거 평가 이력, 성과 목표, 동료 피드백 등의 인사정보를 통합하여 한눈에 보여주는 대시보드형 리포트 페이지로, 해당 신규 기능의 프론트엔드 설계 및 개발을 단독으로 담당했습니다.</p>
           </div>
         </div>
         <div>
           <p class="block-label kr">Key result</p>
           <ul class="results">
-            <li>사용자 페이지와 관리자 설정 페이지를 108개 파일, 약 12,000줄 규모로 신규 개발 → <strong>현재 10개 이상의 고객사 도입</strong></li>
-            <li>템플릿 메서드 + 전략 패턴을 적용하여 새 설정 기능을 훅과 컴포넌트 하나로 추가하는 OCP(개방-폐쇄 원칙) 구조 설계 → 이후 실제 기능 추가 3건에서 <strong>공통 코드 수정 0건</strong></li>
-            <li>그래프(ECharts) 및 테이블 기반 데이터 시각화 8종 및 반응형 UI 구현 → 기존 <strong>라이브러리가 미지원하는 복합 차트 구현</strong></li>
+            <li>사용자 페이지와 관리자 설정 페이지를 108개 파일, 약 12,000줄 규모로 신규 개발</li>
+            <li>템플릿 메서드 + 전략 패턴을 적용하여 새로운 세부 기능을 훅과 컴포넌트 하나로 추가하는 OCP(개방-폐쇄 원칙) 구조 설계 → 이후 실제 세부 기능 추가 3건에서 <strong>공통 코드 수정 0건</strong></li>
+            <li>그래프 및 테이블 기반 데이터 시각화 8종 및 반응형 UI 구현 → 기존 <strong>라이브러리(ECharts)에서 미지원하는 복합 차트 구현</strong></li>
           </ul>
         </div>
         <div>
@@ -415,7 +418,7 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
             <details class="solution">
               <summary><h6>로우레벨 옵션을 활용한 돌파구</h6></summary>
               <p>제약이 많은 기존 Line 시리즈를 과감히 제거하고, Bar 시리즈 안에 ECharts의 로우레벨 옵션인 <code>markLine</code>과 <code>markPoint</code>를 조합하여 라인 그래프처럼 보이도록 직접 구현했습니다. Bar 사이 특정 좌표(중앙)를 계산하고, 그 사이를 짧은 직선(<code>markLine</code>)으로 이어 붙여 연속된 라인처럼 배치했습니다. 각 지점에는 커스텀 심볼(<code>markPoint</code>)로 라인 위의 점을 표시했습니다.</p>
-              <p class="outcome"><span>라이브러리가 미지원하는 시각화 요구사항을 100% 충족</span></p>
+              <p class="outcome"><span>라이브러리에서 미지원하는 시각화 요구사항 충족</span></p>
             </details>
           </div>
           <div class="problem">
@@ -423,7 +426,7 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
             <p>관리자 페이지는 여러 설정 섹션으로 이루어져 있는데, 고객사 요청이나 고도화에 의해 섹션이 계속 늘어나는 구조입니다. 사내의 비슷한 설정 페이지들은 컨테이너 하나가 모든 상태, 검증, 저장 로직을 들고 있어서 지나치게 길고, 기능이 추가되면서 복잡도가 급격히 상승한 구조였습니다. 따라서 향후 추가될 새로운 설정 섹션에 유연하게 대응할 수 있는 ‘확장성’을 메인 키워드로 작업했습니다.</p>
             <details class="solution">
               <summary><h6>공통 프레임은 흐름만 갖고, 내용은 주입받기 (템플릿 메서드 + 전략 패턴)</h6></summary>
-              <p>모든 설정 섹션은 ‘수정 모드 진입 → 수정 → 검증 → 저장 → 수정 종료’ 또는 ‘취소 → 초기화’라는 흐름을 따릅니다. 이 흐름의 뼈대를 공통 컴포넌트인 <code>FormBox</code>가 Formik과 함께 갖고, 섹션마다 다른 검증 규칙과 저장 방식은 각 섹션이 주입합니다. <code>FormBox</code>는 어떤 섹션을 감싸고 있는지 모르고, 받은 함수를 실행 후 저장에 성공하면 <code>onComplete</code> 콜백을 호출해 수정을 종료합니다.</p>
+              <p>모든 설정 섹션은 ‘수정 모드 진입 → 수정 → 검증 → 저장 → 수정 종료’ 또는 ‘취소 → 초기화’라는 흐름을 따릅니다. 이 흐름의 뼈대를 공통 컴포넌트인 <code>Form</code>이 Formik과 함께 갖고, 섹션마다 다른 검증 규칙과 저장 방식은 각 섹션이 주입합니다. <code>Form</code>은 어떤 섹션을 감싸고 있는지 모르고, 받은 함수를 실행 후 저장에 성공하면 <code>onComplete</code> 콜백을 호출해 수정을 종료합니다.</p>
               <p class="outcome"><span>새 섹션(설정 기능)을 붙일 때 공통 코드 수정 없이 폼 컴포넌트 하나와 훅 하나만 추가</span></p>
             </details>
             <details class="solution">
@@ -439,7 +442,7 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
             </details>
             <details class="solution">
               <summary><h6>수정 상태를 각 섹션 안에 두어 리렌더링 최적화</h6></summary>
-              <p>수정 모드 여부를 컨테이너가 아니라 각 <code>FormBox</code>가 갖게 하고, 필드는 <code>children</code>으로 받아 Context로 해당 상태만 읽도록 했습니다. 한 섹션을 수정해도 다른 섹션은 리렌더링되지 않고, 같은 섹션 안에서도 수정 모드를 읽는 필드만 갱신됩니다. 또한 첫 저장 시도 이후에만 검증하도록 하여 입력 도중의 렌더링을 막았습니다.</p>
+              <p>수정 모드 여부를 컨테이너가 아니라 각 <code>Form</code>이 갖게 하고, 필드는 <code>children</code>으로 받아 Context로 해당 상태만 읽도록 했습니다. 한 섹션을 수정해도 다른 섹션은 리렌더링되지 않고, 같은 섹션 안에서도 수정 모드를 읽는 필드만 갱신됩니다. 또한 첫 저장 시도 이후에만 검증하도록 하여 입력 도중의 렌더링을 막았습니다.</p>
               <p class="outcome"><span>무거운 섹션이 늘어나도 수정 시 반응성 유지</span></p>
             </details>
           </div>
@@ -458,14 +461,14 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
         <div>
           <p class="block-label">Overview</p>
           <div class="prose">
-            <p>인사평가 목록 페이지는 임직원이 본인에게 할당된 평가 프로세스를 확인하고, 각 평가의 응답 페이지나 결과 페이지로 진입하는 서비스의 핵심 게이트웨이입니다. 약 60개 이상의 고객사, 수십~수천 명 규모 기업의 평가 진행 현황이 모두 이 페이지를 거칩니다.</p>
-            <p>기존 화면의 사용성 문제가 여러 번 리포팅되었고, 복잡하게 얽힌 레거시 구조 때문에 기능 추가 비용이 큰 상태였습니다. 이를 해결하기 위해 UI/UX 리디자인 구현과 전면 리팩토링을 함께 진행했고, 기획·디자인 협의부터 구현, 레거시 제거, 배포까지 프론트엔드를 단독으로 담당했습니다.</p>
+            <p>인사평가 목록 페이지는 임직원이 본인에게 할당된 평가 프로세스를 확인하고, 각 평가의 응답 페이지나 결과 페이지로 진입하는 서비스의 핵심 게이트웨이입니다. 모든 고객사, 수십~수천 명 규모 기업의 평가 진행 현황이 모두 이 페이지를 거칩니다.</p>
+            <p>기존 화면의 사용성 문제가 여러 번 리포팅되었고, 복잡하게 얽힌 레거시 구조 때문에 새 기능을 추가하는 데 드는 비용이 컸습니다. 이를 해결하기 위해 UI/UX 리디자인 구현과 전면 리팩토링을 함께 진행했고, 기획·디자인 협의부터 구현, 레거시 제거, 배포까지 프론트엔드를 단독으로 담당했습니다.</p>
           </div>
         </div>
         <div>
           <p class="block-label kr">Key result</p>
           <ul class="results">
-            <li>대규모 클래스형 JSX 레거시를 함수형 TypeScript로 재작성 → 약 60개 이상의 고객사가 사용하는 페이지의 <strong>권한 오류 및 데이터 노출 이슈 0건</strong> 달성</li>
+            <li>대규모 클래스형 JSX 레거시를 함수형 TypeScript로 재작성 → 평가 기능을 사용하는 모든 고객사에서 <strong>권한 오류 및 데이터 노출 이슈 0건</strong> 달성</li>
             <li>흩어진 고객사별 기능 분기를 단일 커스텀 훅의 선언적 Feature Flag로 통합 → <strong>하나의 코드 파일로 전체 고객사별 커스텀 기능 현황 파악</strong> 가능</li>
             <li>대용량 데이터의 페이지네이션 렌더링 성능 개선 → <strong>화면 갱신 시간 약 75% 단축</strong></li>
           </ul>
@@ -477,18 +480,18 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
             <p>약 5,000줄 규모의 기존 클래스형 컴포넌트에는 사용자 권한(조직장/평가자/검토자), 평가 상태별 노출 여부, 평가자 익명 처리 등 가장 민감한 비즈니스 로직이 한 파일에 몰려 있었습니다. 문서화되지 않은 예외 케이스가 많았고, 작은 실수 하나가 데이터 노출 사고로 이어질 수 있었습니다. 또한 목록이 길어질수록 다음 페이지를 불러올 때 스크롤이 버벅이는 렌더링 성능 문제도 안고 있었습니다.</p>
             <details class="solution">
               <summary><h6>로직 전수 조사와 히스토리 문서화</h6></summary>
-              <p>코드를 옮기기 전 일주일간 레거시 동작을 권한별·상태별 비즈니스 플로우 단위로 문서화하고 팀 공유로 검증받았습니다. 가장 민감한 익명 조건 조합은 ‘비공개’, ‘본인 정보만 노출’, ‘전체 공개’ 세 가지로 수렴시키고, 하나의 컴포넌트 안에서 우선순위에 맞게 판단하도록 구현했습니다. 단일 컨테이너(약 1,300줄)는 탭 컴포넌트 3개, 커스텀 훅 7개, 순수 함수 모듈 5개로 분리했습니다.</p>
+              <p>코드를 옮기기 전 레거시 동작을 권한별·상태별 비즈니스 플로우 단위로 문서화하고 팀 공유로 검증받았습니다. 가장 민감한 익명 조건 조합은 ‘비공개’, ‘본인 정보만 노출’, ‘전체 공개’ 세 가지로 수렴시키고, 하나의 컴포넌트 안에서 우선순위에 맞게 판단하도록 구현했습니다. 단일 컨테이너(약 1,300줄)는 탭 컴포넌트 3개, 커스텀 훅 7개, 순수 함수 모듈 5개로 분리했습니다.</p>
               <p class="outcome"><span>권한 오류나 노출 관련 이슈 0건으로 리팩토링 완료</span></p>
             </details>
             <details class="solution">
               <summary><h6>대용량 데이터 렌더링 성능 개선</h6></summary>
-              <p>기존 목록은 다음 페이지가 추가될 때마다 이미 그려진 평가별 테이블까지 모두 다시 렌더링되었습니다. 새로 작성하면서 목록이 append-only 구조라는 점을 이용해 평가별 테이블(MUI DataGrid)을 커스텀 비교 함수를 넣은 <code>memo</code>로 감쌌고, 새 페이지가 추가되어도 이미 그려진 테이블은 리렌더링하지 않도록 했습니다.</p>
+              <p>기존 코드에서는 다음 페이지가 추가될 때마다 이미 그려진 목록까지 모두 다시 렌더링되었습니다. 새로 작성하면서 목록이 append-only 구조라는 점을 이용해 평가별 테이블(MUI DataGrid)을 커스텀 비교 함수를 넣은 <code>memo</code>로 감쌌고, 새 페이지가 추가되어도 이미 그려진 테이블은 리렌더링하지 않도록 했습니다.</p>
               <p class="outcome"><span>페이지 5개 기준 513ms → 127ms로 화면 갱신 시간 약 75% 단축</span></p>
             </details>
             <details class="solution">
               <summary><h6>V1/V2 병행 배포로 무중단 전환</h6></summary>
               <p>레거시를 바로 지우지 않고 고객사 단위로 분기해 신규 페이지를 배포했습니다. 모든 고객사가 신규 페이지로 전환된 것을 확인한 뒤 분기 코드, V1 전용 파일 10개, 관련 플래그를 일괄 제거했습니다.</p>
-              <p class="outcome"><span>언제든 되돌릴 수 있는 상태를 유지하면서 서비스 중단 없이 전환</span></p>
+              <p class="outcome"><span>문제 발생 시 되돌릴 수 있는 상태를 유지하면서 서비스 중단 없이 전환</span></p>
             </details>
           </div>
           <div class="problem">
@@ -502,7 +505,7 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
             <details class="solution">
               <summary><h6>선언적 Feature Flag로 가독성 개선</h6></summary>
               <p><code>if (client === 'A')</code> 같은 조건문 대신, 훅 내부에서 <code>hideReviewTab</code>, <code>showStatusChips</code>처럼 목적이 드러나는 불리언 변수를 정의해 Feature Flag 패턴을 적용했습니다.</p>
-              <p class="outcome"><span>컴포넌트는 고객사를 몰라도 분기 확인 없이 직관적으로 작성 가능</span></p>
+              <p class="outcome"><span>고객사를 몰라도 분기 확인 없이 컴포넌트 작성 가능</span></p>
             </details>
           </div>
         </div>
@@ -675,7 +678,7 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
             <dt>기간</dt><dd>2024.04 – 2024.05</dd>
             <dt>인원</dt><dd>6인 1팀</dd>
             <dt>역할</dt><dd>단독 프론트엔드 개발 및 UI 디자인</dd>
-            <dt>깃허브</dt><dd><a class="gh" href="https://github.com/annyoon/wak-game-frontend?tab=readme-ov-file#-스크린샷" target="_blank" rel="noopener">github.com/annyoon/wak-game-frontend<span class="arr">↗</span></a> <span class="note">(스크린샷)</span></dd>
+            <dt>깃허브</dt><dd><a class="gh" href="https://github.com/earthdyoon/wak-game-frontend?tab=readme-ov-file#-스크린샷" target="_blank" rel="noopener">github.com/earthdyoon/wak-game-frontend<span class="arr">↗</span></a> <span class="note">(스크린샷)</span></dd>
           </dl>
           <ul class="chips">
             <li>React</li><li>TypeScript</li><li>styled-components</li><li>Zustand</li><li>WebSocket</li>
