@@ -178,6 +178,14 @@ a.ref { color: var(--muted); white-space: nowrap; }
 .results li { position: relative; padding-left: 18px; }
 .results li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 8px; height: 1px; background: var(--accent); }
 .project .results { background: color-mix(in srgb, color-mix(in srgb, var(--accent-soft) 60%, var(--line)) 35%, var(--bg)); border-radius: 10px; padding: 16px 20px; color: var(--fg); }
+.summary-points { list-style: none; padding: 0; }
+.prose > .summary-points { background: color-mix(in srgb, color-mix(in srgb, var(--accent-soft) 60%, var(--line)) 35%, var(--bg)); border-radius: 10px; padding: 16px 20px; }
+.summary-points > li { position: relative; padding-left: 18px; }
+.summary-points > li + li { margin-top: 8px; }
+.summary-points > li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 8px; height: 1px; background: var(--accent); }
+.summary-points ul { list-style: none; padding-left: 18px; }
+.summary-points ul > li { position: relative; padding-left: 18px; }
+.summary-points ul > li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 8px; height: 1px; background: var(--fg); }
 
 .problem { display: flex; flex-direction: column; gap: 16px; }
 .problem + .problem { margin-top: 32px; }
@@ -330,7 +338,7 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
 </header>
 <div class="shell">
   <nav class="toc" aria-label="목차">
-    <a href="#about">About</a>
+    <a href="#about">Summary</a>
     <a href="#history">History</a>
     <a href="#work">Work</a>
     <a class="sub" href="#work-talent">인재 탐색 리포트</a>
@@ -355,11 +363,23 @@ html.motion .block-label.kr.is-in { background-size: 100% 40%; }
       </ul>
     </header>
     <section id="about">
-      <h2>About me</h2>
+      <h2>Summary</h2>
       <div class="prose">
-        <p>AI 도구가 보편화된 환경에서도, 사람이 알고 있는 도메인 지식과 서비스의 방향을 고려하여 확장성 높은 구조를 설계합니다.</p>
-        <p>또한 프론트엔드 코드는 결국 사용자가 마주하는 결과물로 증명됩니다. 1px의 오차나 미세한 UI 변화조차 서비스 신뢰도에 큰 영향을 미치기 때문에 마지막까지 디테일을 검증하는 것이 중요하다고 생각합니다.</p>
-        <p>이러한 철학을 바탕으로 개발 과정과 최종 결과물 모두에서 높은 완성도를 증명하는 프론트엔드 개발자가 되겠습니다.</p>
+        <p>인사평가 SaaS의 복잡한 도메인을 이해하고, 안전하고 확장 가능한 프론트엔드를 개발해 왔습니다.</p>
+        <ul class="summary-points">
+          <li><strong>대규모 신규 기능 개발 경험:</strong> 사용자 화면부터 관리자 설정까지 설계 및 개발
+            <ul><li>확장 가능한 구조: 후속 기능 3건을 공통 코드 수정 없이 추가</li></ul>
+          </li>
+          <li><strong>핵심 화면 전면 개편 경험:</strong> 약 5,000줄의 레거시를 재작성하고, 권한 및 익명 처리 로직 정리
+            <ul><li>성능 개선: 화면 갱신 시간 약 75% 단축</li></ul>
+          </li>
+          <li><strong>AI 활용 경험:</strong> 일하는 방식을 직접 설계하는 문서 중심 개발
+            <ul>
+              <li>반복되는 업무를 Claude Code 커스텀 스킬로 만들어 팀 워크플로 표준화</li>
+              <li>작업의 근거와 판단을 Obsidian 개발 문서로 남겨 세션이 끊겨도 사람과 AI가 같은 맥락 유지</li>
+            </ul>
+          </li>
+        </ul>
       </div>
     </section>
 
